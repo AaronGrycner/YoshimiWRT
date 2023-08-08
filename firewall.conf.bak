@@ -1,0 +1,40 @@
+config defaults
+	option syn_flood '1'
+	option forward 'REJECT'
+	option output 'ACCEPT'
+	option input 'ACCEPT'
+
+config zone
+	option output 'ACCEPT'
+	option forward 'ACCEPT'
+	option input 'ACCEPT'
+	option name 'lan'
+
+config zone
+	option output 'ACCEPT'
+	option forward 'REJECT'
+	option input 'REJECT'
+	option mtu_fix '1'
+	option masq '1'
+	option name 'wan'
+
+config forwarding
+	option dest 'wan'
+	option src 'lan'
+
+config rule
+	option family 'ipv4'
+	option target 'ACCEPT'
+	option dest_port '68'
+	option proto 'udp'
+	option src 'wan'
+	option name 'Allow-DHCP-Renew'
+
+config rule
+	option icmp_type 'echo-request'
+	option family 'ipv4'
+	option target 'ACCEPT'
+	option proto 'icmp'
+	option src 'wan'
+	option name 'Allow-Ping'
+
